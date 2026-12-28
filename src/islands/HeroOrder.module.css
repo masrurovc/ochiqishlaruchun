@@ -1,0 +1,39 @@
+.order { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 26px; align-items: start; }
+.desk { padding: 14px; border-radius: 26px; background: linear-gradient(#ffffff17, #ffffff08), #0c194a80; box-shadow: inset 0 0 0 1px #ffffff2b, inset 0 1px 0 #ffffff66, 0 30px 60px -30px #01041a; -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
+.top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.place { flex: none; position: relative; display: grid; gap: 1px; min-width: 118px; padding: 13px 18px; text-align: center; border-radius: 12px; background: #c9d0de; color: #2a3247; line-height: 1.25; transition: background .45s, color .45s; }
+.place::before { content: ''; position: absolute; inset: 3px; border: 13px solid transparent; border-image: var(--frame2) 13 round; opacity: .8; }
+.place strong { font-size: 1.18rem; font-weight: 700; } .place span { font-size: .84rem; font-weight: 500; }
+.place[data-free] { background: var(--free); color: #fff; } .place[data-free]::before { border-image-source: var(--frame); opacity: .65; }
+.hint { font-weight: 500; line-height: 1.35; font-size: .98rem; text-wrap: balance; }
+.dishes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.dish { position: relative; display: grid; grid-template-rows: 1fr auto; padding: 0; border: 0; border-radius: 12px; background: #fff; color: #171b2c; text-align: center; box-shadow: 0 0 0 1px var(--line); transition: transform .3s var(--spring), box-shadow .2s; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.dish:hover { transform: translateY(-2px); }
+.dish:active { transform: scale(.95); transition-duration: .06s; }
+.dish[data-on] { box-shadow: 0 0 0 2.5px var(--blue); }
+.face { position: relative; display: grid; place-items: center; min-height: 74px; padding: 14px 17px; font-weight: 700; font-size: 1.03rem; line-height: 1.18; hyphens: manual; }
+.face::before { content: ''; position: absolute; inset: 3px; border: 13px solid transparent; border-image: var(--frame) 13 round; }
+.price { padding: 6px 12px 7px; border-radius: 0 0 12px 12px; background: var(--foot); color: var(--ink); font-weight: 700; font-size: .96rem; line-height: 1.3; border-top: 1px dashed var(--line); }
+.dish b { position: absolute; top: -7px; right: -7px; min-width: 28px; height: 28px; padding: 0 7px; border-radius: 9px; background: var(--blue); color: #fff; font-size: .95rem; line-height: 28px; box-shadow: 0 5px 12px -4px #02061a99; }
+
+.printer { position: relative; padding-top: 7px; }
+.slot { position: relative; z-index: 2; height: 15px; margin-inline: -12px; border-radius: 9px; background: linear-gradient(#35437c, #0a1030 60%); box-shadow: inset 0 1px 0 #ffffff59, 0 9px 16px -7px #000512; }
+.feed { position: relative; z-index: 1; margin-top: -7px; min-height: 348px; clip-path: inset(0 -90px -240px -40px); }
+.paper { padding-top: 26px; font-size: 13.5px; }
+/* On opening the page the printer pushes the receipt out, line after line. */
+@media (prefers-reduced-motion: no-preference) { .first { animation: feed 1.5s steps(17) .35s backwards; } @keyframes feed { from { translate: 0 -102%; } } }
+.line { display: grid; grid-template-columns: 1fr 2.4em 5.4em; gap: 6px; padding: 2.5px 0; } .line > :nth-child(n + 2) { text-align: right; }
+.thin { font-size: .9em; opacity: .72; margin-block: -5px; }
+.grow { overflow: hidden; }
+.empty { padding: 12px 0; text-align: center; opacity: .75; }
+.thanks { overflow: hidden; margin-top: 10px; text-align: center; font: 700 1.5em/1.35 var(--display); }
+.close { width: 100%; margin-top: 18px; } .close:disabled { background: #ffffff1a; color: #ffffff8c; box-shadow: none; cursor: default; }
+
+@media (max-width: 640px) {
+  .order { grid-template-columns: 1fr; gap: 20px; }
+  .desk { padding: 12px; border-radius: 22px; margin-inline: -4px; }
+  .dishes { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .face { min-height: 68px; padding: 12px 9px; font-size: .92rem; }
+  .place { min-width: 104px; padding: 11px 14px; }
+  .printer { width: min(320px, 100%); margin-inline: auto; } .feed { min-height: 326px; }
+}

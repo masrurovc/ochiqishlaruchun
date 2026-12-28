@@ -1,0 +1,14 @@
+.wall { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(26px, 3vw, 40px) clamp(14px, 2vw, 26px); }
+.wall li { grid-column: span 4; } .wall [data-phone] { grid-column: span 3; }
+.wall li:nth-child(-n + 2) { grid-column: span 6; }
+.wall button { display: grid; gap: 13px; width: 100%; padding: 0; border: 0; background: none; text-align: left; -webkit-tap-highlight-color: transparent; }
+.pic { display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 0 0 1px #5f7bd552, 0 26px 44px -26px #010412; transition: transform .5s var(--out), box-shadow .3s; } [data-phone] .pic { border-radius: 24px; } .pic img { width: 100%; }
+.wall button:hover .pic { transform: translateY(-5px); box-shadow: 0 0 0 2px var(--gold), 0 36px 54px -28px #010412; }
+.name { font-weight: 600; line-height: 1.35; }
+.box { width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 18px; border: 0; background: none; color: #fff; } .box:not([open]) { display: none; } .box[open] { display: grid; place-items: center; }
+.box::backdrop { background: #050a20e8; backdrop-filter: blur(14px); }
+.box figure { display: grid; gap: 16px; justify-items: center; pointer-events: none; } .box figure > * { pointer-events: auto; }
+.box img { width: auto; max-width: min(1400px, 100%); max-height: calc(100dvh - 130px); border-radius: 12px; box-shadow: 0 0 0 1px #ffffff2e, 0 40px 90px -30px #000; animation: near .45s var(--out); } .box img[data-phone] { border-radius: 28px; } @keyframes near { from { opacity: 0; scale: .9; } }
+.box figcaption { display: flex; align-items: center; gap: 10px; font-weight: 600; } .box figcaption span { min-width: min(280px, 38vw); text-align: center; line-height: 1.3; }
+.box figcaption button { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border: 0; border-radius: 50%; background: #ffffff21; } .box figcaption button:hover { background: #ffffff3b; }
+@media (max-width: 860px) { .wall li, .wall li:nth-child(-n + 2) { grid-column: span 12; } .wall li[data-phone] { grid-column: span 6; } }

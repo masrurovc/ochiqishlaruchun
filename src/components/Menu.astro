@@ -1,0 +1,4 @@
+---
+interface Props { rows: { name: string; value: string }[] }
+---
+<ul class="menu">{Astro.props.rows.map(r => <li><span class="name">{r.name}</span><span class="dots" aria-hidden="true"></span><span class="value">{r.value}</span></li>)}</ul>

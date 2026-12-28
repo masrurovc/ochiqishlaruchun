@@ -1,0 +1,50 @@
+.sky { position: fixed; z-index: 50; inset: max(12px, env(safe-area-inset-top)) 0 auto; display: grid; justify-items: center; pointer-events: none; }
+.sky > * { pointer-events: auto; }
+.pane { position: relative; border-radius: 31px; color: #fff; background: linear-gradient(180deg, #ffffff24, #ffffff08 48%, #ffffff14), #14256038; -webkit-backdrop-filter: blur(14px) saturate(180%) brightness(.45); backdrop-filter: blur(14px) saturate(180%) brightness(.45); box-shadow: 0 18px 44px -14px #01051acc, inset 0 -10px 20px -12px #9dbbff40, inset 0 0 0 .5px #ffffff30; }
+/* The light that runs along the rim. */
+.pane::before { content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1.4px; background: linear-gradient(118deg, #fffffff2, #ffffff38 18%, #ffffff0d 42%, #ffffff14 62%, #cfe0ff99 88%, #ffffffd9); -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); pointer-events: none; }
+.pane::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 5px 5px 12px -8px #ffffffd9, inset -5px -5px 14px -9px #c9dcffb3, inset 0 0 18px #ffffff14; pointer-events: none; }
+.row { position: relative; z-index: 1; display: flex; align-items: center; gap: 6px; height: 62px; padding: 0 9px 0 14px; }
+.brand { display: flex; align-items: center; gap: 9px; margin-right: 12px; text-decoration: none; font: 700 1.36rem/1 var(--display); }
+.brand img { width: 38px; height: 38px; }
+.links ul { position: relative; display: flex; }
+.links a { position: relative; display: block; padding: 11px 14px; border-radius: 20px; text-decoration: none; font-weight: 500; font-size: .98rem; line-height: 1.3; white-space: nowrap; text-shadow: 0 1px 6px #06103599; }
+.drop { position: absolute; inset: 0 auto 0 0; border-radius: 22px; background: linear-gradient(#ffffff38, #ffffff1a); box-shadow: inset 0 1px 0 #ffffff66, inset 0 -1px 0 #ffffff1f, 0 4px 14px -6px #02061a99; transition: transform .5s var(--out), width .5s var(--out); }
+.pick { margin-left: 4px; }
+.now { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: transparent; font-weight: 600; font-size: .98rem; transition: background .2s; }
+.now:hover, .now[aria-expanded='true'] { background: #ffffff21; }
+.now svg:last-child { transition: transform .35s var(--out); }
+.now[aria-expanded='true'] svg:last-child { transform: rotate(180deg); }
+.apply { display: grid; place-items: center; height: 44px; padding: 0 20px; border-radius: 22px; background: #fff; color: #12225c; font-weight: 700; font-size: .98rem; text-decoration: none; white-space: nowrap; transition: background .2s, transform .35s var(--spring); }
+.apply:hover { background: var(--gold); }
+.apply:active { transform: scale(.95); }
+
+.tongues { position: absolute; top: 72px; width: 212px; margin-left: -106px; padding: 7px; border-radius: 24px; color: #fff; background: linear-gradient(#ffffff1c, #ffffff0a), #101d50c7; -webkit-backdrop-filter: blur(22px) saturate(170%) brightness(.6); backdrop-filter: blur(22px) saturate(170%) brightness(.6); box-shadow: inset 0 0 0 1px #ffffff38, inset 0 1px 0 #ffffff80, 0 24px 50px -18px #01051ae6; opacity: 0; visibility: hidden; transform: scale(.8) translateY(-14px); transform-origin: 50% 0; transition: opacity .18s, transform .4s var(--out), visibility 0s .2s; }
+.tongues[data-open] { opacity: 1; visibility: visible; transform: none; transition: opacity .18s, transform .45s var(--spring), visibility 0s; }
+.tongues a { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 17px; text-decoration: none; font-weight: 500; line-height: 1.2; }
+.tongues a:hover { background: #ffffff1c; }
+.tongues a[aria-current] { background: #ffffff2b; font-weight: 700; }
+
+.burger, .more { display: none; }
+@media (max-width: 1060px) {
+  .links, .apply { display: none; }
+  .pane { width: min(560px, 100% - 24px); }
+  .row { height: 60px; padding: 0 8px 0 13px; }
+  .brand { margin-right: auto; }
+  .burger { position: relative; display: block; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #ffffff1f; box-shadow: inset 0 1px 0 #ffffff52; }
+  .burger i { position: absolute; left: 13px; right: 13px; top: 21px; height: 2px; border-radius: 2px; background: #fff; transition: transform .4s var(--out); }
+  .burger i:first-child { transform: translateY(-3.5px); } .burger i:last-child { transform: translateY(3.5px); }
+  .open .burger i:first-child { transform: rotate(45deg); } .open .burger i:last-child { transform: rotate(-45deg); }
+  .more { position: relative; z-index: 1; display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .5s var(--out), visibility 0s .4s; }
+  .more > div { overflow: hidden; min-height: 0; opacity: 0; transform: translateY(-10px); transition: opacity .2s, transform .5s var(--out); }
+  .open .more { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows .55s var(--out), visibility 0s; }
+  .open .more > div { opacity: 1; transform: none; transition: opacity .35s .08s, transform .55s var(--out); }
+  /* An open sheet carries text over whatever is behind it, so the glass is thicker. */
+  .pane { transition: background-color .3s; }
+  .open { background-color: #0c1846eb; }
+  .big { padding: 6px 12px 4px; }
+  .big a { display: block; padding: 10px 12px; border-radius: 16px; font: 700 1.62rem/1.25 var(--display); text-decoration: none; }
+  .big a[aria-current] { background: #ffffff1f; }
+  .foot { display: grid; gap: 10px; padding: 12px 14px 16px; }
+  .tongues { top: 68px; }
+}

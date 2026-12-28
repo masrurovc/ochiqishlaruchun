@@ -1,0 +1,13 @@
+.player { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(280px, 1fr); gap: clamp(26px, 4vw, 60px); align-items: center; }
+.stage { display: grid; grid-template-rows: minmax(0, 1fr); place-items: center; aspect-ratio: 1280 / 818; padding: 9px; }
+.frame { animation: near .6s var(--out); } @keyframes near { from { opacity: 0; scale: .9; } }
+.stage :global(.screen) { width: 100%; } .stage :global(.phone) { width: auto; height: 100%; padding: 7px; border-radius: 34px; } .stage :global(.phone) > div { height: 100%; border-radius: 28px; } .stage :global(.phone) video { width: auto; height: 100%; }
+.stage video { cursor: pointer; }
+.side { display: grid; gap: 18px; justify-items: start; }
+.play { display: flex; align-items: center; gap: 12px; height: 50px; padding: 0 22px 0 17px; border: 0; border-radius: 25px; background: #fff; color: #12225c; font-weight: 700; transition: transform .35s var(--spring), background .2s; } .play:hover { background: var(--gold); } .play:active { transform: scale(.95); }
+.side ol { width: 100%; }
+.side li button { position: relative; display: block; width: 100%; padding: 15px 0 16px; border: 0; background: none; text-align: left; -webkit-tap-highlight-color: transparent; }
+.side strong { font-weight: 600; font-size: 1.13rem; color: var(--sky); transition: color .2s; } .side button:hover strong, .side [aria-current] strong { color: var(--white); }
+.text { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s var(--out); } .text > span { overflow: hidden; min-height: 0; color: var(--sky); line-height: 1.5; } [aria-current] .text { grid-template-rows: 1fr; }
+.side li button::after, .side i { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--line); } .side i { z-index: 1; background: var(--gold); transform-origin: 0 50%; }
+@media (max-width: 900px) { .player { grid-template-columns: minmax(0, 1fr); } .stage { padding: 8px; } .stage:has(:global(.phone)) { aspect-ratio: auto; height: min(620px, 78svh); } }

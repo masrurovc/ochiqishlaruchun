@@ -1,0 +1,36 @@
+---
+import Page from '~/layouts/Page.astro'
+import Top from '~/components/Top.astro'
+import Menu from '~/components/Menu.astro'
+import More from '~/components/More.astro'
+import qrcode from 'qrcode-generator'
+import { money, paths, teller, type Lang, type T } from '~/lib/i18n'
+import { hero, plans } from '~/content/site'
+import { devices, files, fiscal, guest, intro, pay, telegram } from '~/content/integrations'
+export const getStaticPaths = paths
+const { lang } = Astro.props as { lang: Lang }, t = teller(lang), qr = (() => { const q = qrcode(0, 'M'); q.addData('https://johapos.uz/'); q.make(); const n = q.getModuleCount(); let d = ''; for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += `M${x} ${y}h1v1h-1z`; return { n, d } })(), rows = (r: [T, T][]) => r.map(([a, b]) => ({ name: t(a), value: t(b) }))
+---
+<Page lang={lang} page="integratsiyalar">
+  <Top title={t(intro.title)} lead={t(intro.lead)} photo="dusk" at="50% 70%" />
+  <div class="wrap">
+    <section class="two"><div class="say"><h2 class="h2">{t(telegram.title)}</h2><p class="lead">{t(telegram.lead)}</p><dl>{telegram.points.map(([a, b]) => <div><dt>{t(a)}</dt><dd>{t(b)}</dd></div>)}</dl></div>
+      <div class="chat"><img src={`/shots/${lang}/bot-720.webp`} width="1200" height="1044" alt={t(telegram.title)} loading="lazy" /></div></section>
+    <section class="two flip"><div class="say"><h2 class="h2">{t(fiscal.title)}</h2><p class="lead">{t(fiscal.lead)}</p><dl class="one">{fiscal.points.map(([a, b]) => <div><dt>{t(a)}</dt><dd>{t(b)}</dd></div>)}</dl></div>
+      <div class="sheet slip"><div class="paper"><p class="title">Rayhon Milliy Taomlar</p><hr />{hero.dishes.slice(0, 3).map(d => <div class="row"><span>{t(d.name)}</span><span>{money(d.price)}</span></div>)}<hr /><div class="row big"><span>{t(plans.due)}</span><span>{money(hero.dishes.slice(0, 3).reduce((a, d) => a + d.price, 0))}</span></div><svg viewBox={`0 0 ${qr.n} ${qr.n}`} width="150" height="150" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d={qr.d} /></svg><p class="sample">{t(fiscal.sample)}</p></div></div></section>
+    <section><div class="head"><h2 class="h2">{t(pay.title)}</h2><p class="lead">{t(pay.lead)}</p></div><ul class="ways">{pay.list.map(x => <li>{typeof x === 'string' ? x : t(x)}</li>)}</ul><p class="note">{t(pay.note)}</p></section>
+    <section><div class="head"><h2 class="h2">{t(devices.title)}</h2></div><Menu rows={rows(devices.rows)} /></section>
+    <section class="pair">{[guest, files].map(x => <div><h2 class="h3">{t(x.title)}</h2><p>{t(x.lead)}</p></div>)}</section>
+  </div>
+  <More lang={lang} next="narxlar" />
+</Page>
+<style>
+  section { padding-block: clamp(52px, 6.6vw, 96px); } section + section { border-top: 1px solid var(--line); }
+  .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(34px, 5vw, 80px); align-items: center; } .flip > :first-child { order: 2; } .say { display: grid; gap: 18px; }
+  dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 30px; margin-top: 14px; } dl.one { grid-template-columns: 1fr; } dt { font-weight: 600; font-size: 1.1rem; margin-bottom: 3px; } dd, .pair p { color: var(--sky); line-height: 1.5; text-wrap: pretty; }
+  .chat { width: min(500px, 100%); justify-self: center; padding: 6px; border-radius: 26px 26px 26px 6px; background: #1d2c63; box-shadow: 0 40px 70px -34px #010412; } .chat img { border-radius: 21px; } .slip { width: min(330px, 100%); justify-self: center; rotate: 2deg; } .slip svg { margin: 20px auto 8px; } .sample { text-align: center; opacity: .72; }
+  .ways { display: flex; flex-wrap: wrap; gap: 6px clamp(20px, 2.6vw, 38px); font: 700 clamp(1.35rem, 1rem + 1.5vw, 2.15rem)/1.35 var(--display); }
+  .note { max-width: 70ch; margin-top: 32px; padding-left: 20px; border-left: 3px solid var(--gold); color: var(--sky); }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 34px clamp(34px, 5vw, 80px); } .pair p { margin-top: 10px; max-width: 52ch; }
+  @media (max-width: 900px) { .two, .pair { grid-template-columns: minmax(0, 1fr); } .flip > :first-child { order: 0; } }
+  @media (max-width: 640px) { dl { grid-template-columns: 1fr; } section :global(.menu li) { flex-direction: column; align-items: flex-start; gap: 1px; } section :global(.menu .dots) { display: none; } section :global(.menu .value) { text-align: left; } section :global(.menu li + li) { border-top: 1px dotted #6f88d6; } }
+</style>

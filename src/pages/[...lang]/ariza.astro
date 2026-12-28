@@ -1,0 +1,27 @@
+---
+import Page from '~/layouts/Page.astro'
+import Apply from '~/components/Apply.astro'
+import { paths, teller, type Lang } from '~/lib/i18n'
+import { contact, form, install, ui } from '~/content/site'
+export const getStaticPaths = paths
+const { lang } = Astro.props as { lang: Lang }, t = teller(lang)
+---
+<Page lang={lang} page="ariza">
+  <section class="first">
+    <picture><source media="(max-width: 760px)" srcset="/photo/hall-960.webp" /><img src="/photo/hall-1920.webp" alt="" width="1920" height="1200" fetchpriority="high" /></picture>
+    <div class="wrap">
+      <div class="say"><h1 class="h1">{t(form.title)}</h1><p class="lead">{t(form.lead)}</p>
+        <ol>{install.steps.map((x, i) => <li><b aria-hidden="true">{i + 1}</b><div><h2>{t(x.title)}</h2><p>{t(x.text)}</p></div></li>)}</ol>
+        <p class="or">{t(form.or)}</p><p class="do"><a class="button quiet" href={`tel:${contact.tel}`}>{contact.phone}</a><a class="button quiet" href={`https://t.me/${contact.telegram}`} rel="noopener">{t(ui.write)}</a></p>
+      </div>
+      <Apply lang={lang} />
+    </div>
+  </section>
+</Page>
+<style>
+  .first { position: relative; isolation: isolate; padding: clamp(122px, 16vh, 172px) 0 calc(var(--gap) / 1.6); overflow: clip; } picture, .first::after { position: absolute; inset: 0; z-index: -1; } picture img { width: 100%; height: 100%; object-fit: cover; object-position: 20% 40%; } .first::after { content: ''; background: linear-gradient(#0a133480, #0a1334b3 60%, var(--night)), linear-gradient(90deg, #0a1334d9, #0a133440); }
+  .wrap { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: clamp(36px, 6vw, 100px); align-items: start; } .say { display: grid; gap: 20px; } .lead { color: #dbe5ff; }
+  ol { display: grid; gap: 22px; margin: 18px 0 12px; } li { display: grid; grid-template-columns: 46px 1fr; gap: 16px; } b { font: 700 2.5rem/1 var(--display); color: var(--gold); } h2 { font-size: 1.15rem; font-weight: 600; } li p, .or { color: #cfdbfb; }
+  .do { display: flex; flex-wrap: wrap; gap: 12px; }
+  @media (max-width: 980px) { .wrap { grid-template-columns: minmax(0, 1fr); } ol, .or, .say .do { order: 3; } .first { padding-top: 112px; } }
+</style>

@@ -1,0 +1,10 @@
+---
+import Page from '~/layouts/Page.astro'
+import { langs, about, url } from '~/lib/i18n'
+import Flag from '~/components/Flag'
+const words = { uz: ['Bunday sahifa yoʻq', 'Bosh sahifaga'], uzc: ['Бундай саҳифа йўқ', 'Бош саҳифага'], ru: ['Такой страницы нет', 'На главную'], en: ['There is no such page', 'To the home page'] } as const
+---
+<Page lang="uz" page="" noindex><section class="wrap"><h1 class="h1">404</h1><ul>{langs.map(l => <li lang={about[l].html}><Flag of={about[l].flag} /><span>{words[l][0]}</span><a class="link" href={url(l, '')}>{words[l][1]}</a></li>)}</ul></section></Page>
+<style>
+  section { display: grid; gap: 26px; min-height: 78vh; align-content: center; padding-top: 120px; } h1 { color: var(--gold); font-size: clamp(5rem, 16vw, 11rem); } ul { display: grid; gap: 16px; } li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; font-size: 1.12rem; }
+</style>

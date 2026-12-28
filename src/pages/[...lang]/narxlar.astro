@@ -1,0 +1,27 @@
+---
+import Page from '~/layouts/Page.astro'
+import Top from '~/components/Top.astro'
+import Plans from '~/components/Plans.astro'
+import More from '~/components/More.astro'
+import { paths, teller, type Lang } from '~/lib/i18n'
+import { install, plans } from '~/content/site'
+export const getStaticPaths = paths
+const { lang } = Astro.props as { lang: Lang }, t = teller(lang)
+---
+<Page lang={lang} page="narxlar">
+  <Top title={t(plans.title)} lead={t(plans.lead)} photo="bistro" at="60% 60%" />
+  <div class="wrap plans"><Plans lang={lang} /></div>
+  <section class="section"><div class="wrap two">
+    <div><h2 class="h2">{t(plans.allTitle)}</h2><ul class="all">{plans.all.map(x => <li>{t(x)}</li>)}</ul></div>
+    <div class="right"><div><h2 class="h3">{t(plans.payTitle)}</h2><p>{t(plans.pay)}</p></div><div><h2 class="h3">{t(install.title)}</h2><p>{t(install.lead)} {t(install.steps[2].text)}</p></div></div>
+  </div></section>
+  <More lang={lang} next="savollar" />
+</Page>
+<style>
+  .plans { padding-block: 26px calc(var(--gap) / 3); }
+  .two { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(40px, 6vw, 100px); }
+  .all { display: grid; margin-top: 26px; } .all li { position: relative; padding: 13px 0 13px 36px; font-weight: 500; font-size: 1.1rem; line-height: 1.4; } .all li + li { border-top: 1px solid var(--line); }
+  .all li::before { content: ''; position: absolute; left: 2px; top: 1.02em; width: 17px; height: 9px; border: solid var(--gold); border-width: 0 0 3px 3px; border-radius: 1px; rotate: -45deg; }
+  .right { display: grid; gap: 44px; align-content: start; } .right p { margin-top: 12px; color: var(--sky); text-wrap: pretty; }
+  @media (max-width: 860px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>

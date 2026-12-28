@@ -1,0 +1,71 @@
+@font-face { font-family: 'Joha Display'; src: url('../assets/fonts/joha-display.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+/* Night, the program's own blue, gold for money and the mark, and receipt paper as the only bright thing on the page. */
+:root {
+  --night: #0a1334; --deep: #070d27; --dusk: #111f52; --line: #2a3b7c;
+  --blue: #2167f0; --blue-up: #3f7df6; --sky: #b1c5f7; --white: #f5f8ff;
+  --gold: #f2c66d; --paper: #fffefa; --ink: #171b2c; --free: #17895a;
+  --display: 'Joha Display', Georgia, serif; --text: 'Onest Variable', system-ui, sans-serif; --mono: 'Noto Sans Mono Variable', ui-monospace, monospace;
+  --side: clamp(18px, 4.6vw, 64px); --wide: 1220px; --gap: clamp(84px, 11vw, 156px);
+  --out: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.34, 1.4, .5, 1);
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--night); color: var(--white); scroll-behavior: smooth; scroll-padding-top: 110px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; font: 400 17px/1.6 var(--text); overflow-x: clip; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+img, video, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+::selection { background: var(--gold); color: var(--ink); }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: min(var(--wide), 100% - var(--side) * 2); margin-inline: auto; }
+.section { padding-block: calc(var(--gap) / 2); }
+.h1, .h2, .h3 { font-family: var(--display); font-weight: 700; text-wrap: balance; letter-spacing: -.005em; }
+.h1 { font-size: clamp(2.5rem, 1.55rem + 4.1vw, 4.9rem); line-height: 1.04; }
+.h2 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.4rem); line-height: 1.1; }
+.h3 { font-size: clamp(1.4rem, 1.2rem + .8vw, 1.85rem); line-height: 1.2; }
+.lead { color: var(--sky); font-size: clamp(1.06rem, 1rem + .35vw, 1.28rem); line-height: 1.55; max-width: 56ch; text-wrap: pretty; }
+.head { display: grid; gap: 18px; margin-bottom: clamp(34px, 4.6vw, 64px); }
+.nowrap { white-space: nowrap; }
+
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 26px; border: 0; border-radius: 14px; background: var(--blue); color: #fff; font-weight: 600; font-size: 1.03rem; text-decoration: none; white-space: nowrap; box-shadow: inset 0 1px 0 #ffffff47, 0 10px 30px -12px #2167f0cc; transition: background .2s, transform .35s var(--spring); }
+.button:hover { background: var(--blue-up); }
+.button:active { transform: scale(.965); transition-duration: .08s; }
+.button.quiet { background: #ffffff14; box-shadow: inset 0 0 0 1px #ffffff2e; backdrop-filter: blur(10px); }
+.button.quiet:hover { background: #ffffff24; }
+.link { color: var(--white); font-weight: 600; text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 2px; text-underline-offset: 6px; transition: text-underline-offset .25s var(--out); }
+.link:hover { text-underline-offset: 9px; }
+
+/* Receipt paper: cut in teeth at the foot, as it leaves the printer. */
+.sheet { filter: drop-shadow(0 24px 34px #02061899); }
+.paper { background: linear-gradient(#0000000a, #0000 14px) var(--paper); color: var(--ink); font-family: var(--mono); font-size: 14px; line-height: 1.5; padding: 22px 20px 34px; -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% 0 / 14px 100%; }
+.paper hr { border: 0; border-top: 1.5px dashed #171b2c66; margin: 12px 0; }
+.paper .row { display: flex; justify-content: space-between; gap: 14px; }
+.paper .row > :last-child { white-space: nowrap; text-align: right; }
+.paper .title { font-weight: 700; font-size: 1.32em; text-align: center; line-height: 1.25; }
+.paper .big { font-weight: 800; font-size: 1.62em; line-height: 1.25; align-items: baseline; }
+
+/* A list as a menu card: name, dots, answer. */
+.menu li { display: flex; align-items: baseline; gap: 10px; padding: 13px 0; }
+.menu .name { font-weight: 600; font-size: 1.1rem; }
+.menu .dots { flex: 1; min-width: 24px; border-bottom: 2px dotted #6f88d6; transform: translateY(-4px); opacity: .75; }
+.menu .value { color: var(--sky); text-align: right; }
+
+/* The screens of the program. */
+.screen { border-radius: clamp(8px, 1.1vw, 14px); overflow: hidden; background: #0c1022; box-shadow: 0 0 0 1px #5f7bd566, 0 0 0 7px #0d1639, 0 0 0 8px #3b4f9a80, 0 46px 80px -34px #01041299; }
+.screen img, .screen video { width: 100%; }
+.phone { width: min(300px, 74vw); border-radius: 40px; padding: 9px; background: linear-gradient(145deg, #3a4778, #0b1128 26% 74%, #2c3866); box-shadow: 0 0 0 1px #7c93dd52, 0 46px 80px -30px #010412b3; }
+.phone > * { border-radius: 32px; overflow: hidden; }
+.phone img, .phone video { width: 100%; }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

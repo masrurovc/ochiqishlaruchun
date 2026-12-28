@@ -1,0 +1,25 @@
+---
+import Page from '~/layouts/Page.astro'
+import More from '~/components/More.astro'
+import Player from '~/islands/Player'
+import Gallery from '~/islands/Gallery'
+import { paths, teller, type Lang } from '~/lib/i18n'
+import { films, films2, gallery, intro, shots } from '~/content/demo'
+import { ui } from '~/content/site'
+import { lattice } from '~/lib/ornament'
+export const getStaticPaths = paths
+const { lang } = Astro.props as { lang: Lang }, t = teller(lang)
+---
+<Page lang={lang} page="demo">
+  <section class="first" style={`--lattice:${lattice('#7ea2ff', 112)}`}><div class="wrap">
+    <div class="head"><h1 class="h1">{t(intro.title)}</h1><p class="lead">{t(intro.lead)}</p></div>
+    <Player client:load films={films.map(f => ({ id: f.id, phone: f.phone, title: t(f.title), text: t(f.text), src: `/film/${lang}/${f.id}.mp4`, poster: `/film/${lang}/${f.id}.webp` }))} words={{ choose: t(films2.choose), play: t(films2.play), pause: t(films2.pause) }} />
+  </div></section>
+  <section class="section"><div class="wrap"><div class="head"><h2 class="h2">{t(gallery.title)}</h2><p class="lead">{t(gallery.lead)}</p></div>
+    <Gallery client:visible shots={shots.map(x => ({ id: x.id, phone: !!x.phone, title: t(x.title), small: `/shots/${lang}/${x.id}-${x.phone ? 400 : 860}.webp`, src: `/shots/${lang}/${x.id}-${x.phone ? 640 : 1600}.webp` }))} words={{ open: t(gallery.open), close: t(ui.close), previous: t(ui.previous), next: t(ui.next) }} />
+  </div></section>
+  <More lang={lang} next="integratsiyalar" />
+</Page>
+<style>
+  .first { position: relative; isolation: isolate; padding: clamp(124px, 16vh, 176px) 0 calc(var(--gap) / 2); } .first::before { content: ''; position: absolute; inset: 0; z-index: -1; background: var(--lattice) 50% 0; opacity: .14; mask: radial-gradient(80% 90% at 78% 8%, #000, #0000); }
+</style>

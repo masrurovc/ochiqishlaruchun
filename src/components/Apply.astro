@@ -1,0 +1,10 @@
+---
+import LeadForm from '~/islands/LeadForm'
+import { teller, type Lang } from '~/lib/i18n'
+import { contact, form } from '~/content/site'
+interface Props { lang: Lang; heading?: boolean }
+const { lang } = Astro.props, t = teller(lang)
+const keys = ['head', 'name', 'phone', 'place', 'city', 'size', 'note', 'optional', 'send', 'sending', 'privacy', 'errName', 'errPhone', 'failed', 'many', 'doneTitle', 'done', 'again'] as const
+const words = Object.fromEntries(keys.map(k => [k, t(form[k])])) as Record<(typeof keys)[number], string>
+---
+<LeadForm client:visible={{ rootMargin: '400px' }} words={words} sizes={form.sizes} lang={lang} phone={contact.phone} tel={contact.tel} />

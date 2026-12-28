@@ -1,0 +1,33 @@
+---
+import { money, teller, url, type Lang } from '~/lib/i18n'
+import { plans as p, ui } from '~/content/site'
+interface Props { lang: Lang }
+const { lang } = Astro.props, t = teller(lang), month = p.list[0].price
+---
+<ul class="plans">
+  {p.list.map(x => { const saved = month * x.months - x.price; return (
+    <li class={`sheet ${x.id}`}><div class="paper">
+      <h3 class="title">{t(x.name)}</h3><hr />
+      <div class="row"><span>{t(p.receipt)}</span><span>JohaPOS</span></div>
+      <div class="row"><span>{t(p.term)}</span><span>{t(x.term)}</span></div>
+      <div class="row"><span>{t(p.every)}</span><span>{t(p.included)}</span></div>
+      <hr />
+      <div class="row big"><span>{t(p.due)}</span><span class="sum">{money(x.price)}</span></div>
+      <div class="row sub"><span></span><span>{t(ui.sum)}</span></div>
+      <hr />
+      <div class="row"><span>{t(p.perMonth)}</span><span>{money(x.price / x.months)}</span></div>
+      <div class:list={['row', 'saved', { none: !saved }]}><span>{t(p.saved)}</span><span>{saved ? `${money(saved)}, ${Math.round((saved / (month * x.months)) * 100)}%` : '–'}</span></div>
+      <a class="take" href={`${url(lang, 'ariza')}`}>{t(ui.apply)}</a>
+    </div></li>) })}
+</ul>
+<style>
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(18px, 2.6vw, 38px); align-items: start; }
+  .plans li { transition: transform .5s var(--out); } .plans li:hover { transform: translateY(-8px); }
+  .half { margin-top: 26px; } .year { margin-top: 52px; }
+  .paper { padding: 28px 24px 46px; font-size: 14.5px; line-height: 1.75; }
+  .title { font: 700 2.05rem/1.15 var(--display) !important; }
+  .big { margin-top: 6px; } .sum { font: 700 clamp(1.75rem, 1rem + 1.6vw, 2.35rem)/1.1 var(--display); letter-spacing: 0; } .sub { margin-top: -2px; opacity: .75; }
+  .saved { font-weight: 700; } .saved.none { font-weight: 400; opacity: .5; }
+  .take { display: grid; place-items: center; min-height: 52px; margin-top: 20px; border-radius: 12px; background: var(--blue); color: #fff; font: 700 1.02rem/1.2 var(--text); text-decoration: none; transition: background .2s, transform .35s var(--spring); } .take:hover { background: #1b57d0; } .take:active { transform: scale(.97); }
+  @media (max-width: 900px) { .plans { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 26px; } .half, .year { margin-top: 0; } .sum { font-size: 2.2rem; } }
+</style>

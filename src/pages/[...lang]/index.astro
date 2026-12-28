@@ -1,0 +1,115 @@
+---
+import Page from '~/layouts/Page.astro'
+import Apply from '~/components/Apply.astro'
+import Menu from '~/components/Menu.astro'
+import Plans from '~/components/Plans.astro'
+import HeroOrder from '~/islands/HeroOrder'
+import Offline from '~/islands/Offline'
+import Roles from '~/islands/Roles'
+import { paths, teller, url, type Lang } from '~/lib/i18n'
+import { lattice } from '~/lib/ornament'
+import { contact, evening, form, hero, install, offline, plans, roles, ui, works } from '~/content/site'
+export const getStaticPaths = paths
+const { lang } = Astro.props as { lang: Lang }, t = teller(lang), shot = (n: string, w: number) => `/shots/${lang}/${n}-${w}.webp`
+const k = evening.ticket
+---
+<Page lang={lang} page="">
+  <section class="hero">
+    <picture><source media="(max-width: 760px)" srcset="/photo/hall-960.webp" /><img src="/photo/hall-1920.webp" alt="" width="1920" height="1200" fetchpriority="high" /></picture>
+    <div class="wrap">
+      <div class="say" style={`--fit:${lang === 'uzc' ? 10.7 : 12}cqi`}>
+        <h1 class="h1">{t(hero.title)}</h1>
+        <p class="lead">{t(hero.lead)}</p>
+        <p class="do"><a class="button" href={url(lang, 'ariza')}>{t(ui.apply)}</a><a class="button quiet" href={url(lang, 'demo')}>{t(ui.watch)}</a></p>
+      </div>
+      <HeroOrder client:load dishes={hero.dishes.map(d => ({ ...d, name: t(d.name) }))} words={{ table: t(hero.table), free: t(hero.free), busy: t(hero.busy), closeBill: t(hero.closeBill), empty: t(hero.empty), goods: t(hero.goods), count: t(hero.count), total: t(hero.total), service: t(hero.service), thanks: t(hero.thanks), hint: t(hero.hint), sum: t(ui.sum) }} />
+    </div>
+  </section>
+
+  <section class="section evening">
+    <div class="wrap">
+      <div class="head"><h2 class="h2">{t(evening.title)}</h2><p class="lead">{t(evening.lead)}</p></div>
+      <ol>
+        {evening.steps.map(e => (
+          <li>
+            <time datetime={e.time}>{e.time}</time>
+            <div class="what"><h3 class="h3">{t(e.title)}</h3><p>{t(e.text)}</p></div>
+            <div class="see">
+              {e.kind === 'phone' && <div class="phone"><div><video data-live src={`/film/${lang}/order.mp4`} poster={`/film/${lang}/order.webp`} width="600" height="1298" muted loop playsinline preload="none" aria-label={t(e.title)}></video></div></div>}
+              {e.kind === 'desk' && <div class="screen"><video data-live src={`/film/${lang}/close.mp4`} poster={`/film/${lang}/close.webp`} width="1280" height="800" muted loop playsinline preload="none" aria-label={t(e.title)}></video></div>}
+              {e.kind === 'bot' && <div class="chat"><img src={shot('bot', 720)} width="1200" height="1044" alt={t(e.title)} loading="lazy" /><span>23:10</span></div>}
+              {e.kind === 'ticket' && <div class="sheet"><div class="paper"><p class="title">{t(k.printer)}</p><p class="place">{t(k.place)}</p><hr />{k.items.map(([n, c]) => <div class="row item"><span>{t(n)}</span><span>{c}</span></div>)}<p class="note">{t(k.note)}</p><hr /><div class="row"><span>{t(k.waiter)}</span><span>Aziz</span></div><div class="row"><span>19:03</span><span>№183</span></div></div></div>}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section"><div class="wrap"><Offline client:visible words={{ title: t(offline.title), lead: t(offline.lead), on: t(offline.on), off: t(offline.off), toggle: t(offline.toggle), works: t(offline.works), waits: t(offline.waits) }} rows={offline.rows.map(r => ({ name: t(r.name), needs: r.needs }))} /></div></section>
+
+  <section class="section roles"><div class="wrap">
+    <div class="head side"><h2 class="h2">{t(roles.title)}</h2><a class="link" href={url(lang, 'imkoniyatlar')}>{t(roles.more)}</a></div>
+    <Roles client:visible label={t(roles.title)} list={roles.list.map(r => ({ id: r.id, name: t(r.name), shots: (r.phone ? ['phone-home', 'phone-places', 'phone-dishes'] : [r.shot]).map(n => ({ src: shot(n, r.phone ? 640 : 1600), small: shot(n, r.phone ? 400 : 860) })), phone: r.phone, points: r.points.map(t) }))} />
+  </div></section>
+
+  <section class="section works">
+    <img class="photo" src="/photo/kettle-1600.webp" srcset="/photo/kettle-800.webp 800w, /photo/kettle-1600.webp 1600w" sizes="100vw" alt="" width="1600" height="1000" loading="lazy" />
+    <div class="wrap"><div class="card"><h2 class="h2">{t(works.title)}</h2><Menu rows={works.rows.map(([a, b]) => ({ name: t(a), value: t(b) }))} /><a class="link" href={url(lang, 'integratsiyalar')}>{t(works.more)}</a></div></div>
+  </section>
+
+  <section class="section"><div class="wrap"><div class="head"><h2 class="h2">{t(plans.title)}</h2><p class="lead">{t(plans.lead)}</p></div><Plans lang={lang} /></div></section>
+
+  <section class="section last" style={`--lattice:${lattice('#7ea2ff', 112)}`}><div class="wrap">
+    <div class="how"><h2 class="h2">{t(install.title)}</h2><p class="lead">{t(install.lead)}</p>
+      <ol>{install.steps.map((x, i) => <li><b aria-hidden="true">{i + 1}</b><div><h3>{t(x.title)}</h3><p>{t(x.text)}</p></div></li>)}</ol>
+      <p class="or">{t(form.or)}</p><p class="do"><a class="link" href={`tel:${contact.tel}`}>{contact.phone}</a><a class="link" href={`https://t.me/${contact.telegram}`} rel="noopener">@{contact.telegram}</a></p>
+    </div>
+    <Apply lang={lang} />
+  </div></section>
+</Page>
+<script>
+  // The films in the story run only while they are looked at.
+  function live() {
+    const films = document.querySelectorAll<HTMLVideoElement>('video[data-live]'); if (!films.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const see = new IntersectionObserver(all => all.forEach(e => { const v = e.target as HTMLVideoElement; if (e.isIntersecting) v.play().catch(() => {}); else v.pause() }), { threshold: 0.4 }); films.forEach(v => see.observe(v))
+    document.addEventListener('astro:before-swap', () => see.disconnect(), { once: true })
+  }
+  document.addEventListener('astro:page-load', live)
+</script>
+<style>
+  .do { display: flex; flex-wrap: wrap; gap: 12px 14px; }
+  .hero { position: relative; isolation: isolate; padding: clamp(128px, 17vh, 190px) 0 clamp(50px, 6vw, 90px); overflow: clip; }
+  .hero picture, .hero::after { position: absolute; inset: 0; z-index: -1; } .hero picture img { width: 100%; height: 100%; object-fit: cover; object-position: 46% 30%; }
+  .hero::after { content: ''; background: linear-gradient(#0a133440, #0a133400 34%, #0a133473 74%, var(--night)), radial-gradient(78% 92% at 6% 50%, #0a1334ed 20%, #0a133400); }
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: clamp(34px, 4.4vw, 70px); align-items: center; }
+  .say { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; min-width: 0; container-type: inline-size; } .say .lead { color: #dbe5ff; } .say .h1 { font-size: clamp(1.9rem, var(--fit), 4.3rem); }
+
+  .evening li { display: grid; grid-template-columns: clamp(110px, 13vw, 190px) minmax(0, .8fr) minmax(0, 1.25fr); gap: clamp(20px, 3.4vw, 56px); align-items: center; padding-block: clamp(30px, 4vw, 60px); }
+  .evening li + li { border-top: 1px solid var(--line); }
+  time { font: 700 clamp(2.1rem, 1.3rem + 2.5vw, 3.7rem)/1 var(--display); color: var(--gold); font-variant-numeric: lining-nums; }
+  .what { display: grid; gap: 12px; } .what p { color: var(--sky); max-width: 38ch; text-wrap: pretty; }
+  .see { display: grid; justify-items: center; }
+  .see .phone { width: min(262px, 72vw); border-radius: 36px; padding: 8px; }
+  .see .screen { width: calc(100% - 16px); }
+  .see .sheet { width: min(310px, 100%); rotate: -2.5deg; } .see .paper { font-size: 15.5px; } .place { text-align: center; font-weight: 600; } .item { font-weight: 800; font-size: 1.16em; } .note { margin: 9px 0 0; padding: 3px 9px; background: var(--ink); color: #fff; font-weight: 700; width: fit-content; }
+  .chat { position: relative; width: min(430px, 100%); padding: 5px; border-radius: 20px 20px 20px 5px; background: #1d2c63; box-shadow: 0 34px 60px -30px #010412; } .chat img { border-radius: 16px; } .chat span { position: absolute; right: 14px; bottom: 12px; padding: 1px 9px; border-radius: 10px; background: #04091c99; font-size: .82rem; }
+  @supports (animation-timeline: view()) { @media (prefers-reduced-motion: no-preference) { .see > * { animation: nearer linear both; animation-timeline: view(); animation-range: entry 0% cover 34%; } @keyframes nearer { from { scale: .86; opacity: .25; } } } }
+
+  .side { grid-template-columns: 1fr auto; align-items: end; }
+  .works { position: relative; margin-block: calc(var(--gap) / 2); padding-block: clamp(60px, 9vw, 130px); isolation: isolate; overflow: clip; }
+  .photo { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; -webkit-mask: linear-gradient(#0000, #000 16% 84%, #0000); mask: linear-gradient(#0000, #000 16% 84%, #0000); }
+  .card { width: min(640px, 100%); padding: clamp(26px, 4vw, 52px); border-radius: 30px; background: #0b1641db; box-shadow: inset 0 0 0 1px #ffffff24, 0 40px 90px -40px #01041a; } .card :global(.menu) { margin: 18px 0 26px; }
+
+  .last { position: relative; isolation: isolate; } .last::before { content: ''; position: absolute; inset: 0 0 calc(var(--gap) / -2); z-index: -1; background: var(--lattice) 50% 0; opacity: .12; mask: linear-gradient(#0000, #000 40%); }
+  .last .wrap { display: grid; grid-template-columns: 1fr minmax(0, 520px); gap: clamp(40px, 6vw, 100px); align-items: start; }
+  .how { display: grid; gap: 18px; } .how ol { display: grid; gap: 24px; margin: 22px 0 14px; } .how li { display: grid; grid-template-columns: 50px 1fr; gap: 18px; } .how b { font: 700 2.7rem/1 var(--display); color: var(--gold); } .how h3 { font-size: 1.16rem; font-weight: 600; } .how li p { color: var(--sky); } .or { color: var(--sky); }
+  .last .do { gap: 12px 28px; font-size: 1.12rem; }
+
+  @media (max-width: 1180px) { .hero::after { background: linear-gradient(#0a133459, #0a133433 55%, var(--night)), linear-gradient(97deg, #0a1334eb 30%, #0a133480 70%, #0a133433); } .hero .wrap { grid-template-columns: minmax(0, 1fr); } .hero { padding-top: 124px; } .hero .wrap > :global(:last-child) { max-width: 760px; } .say .h1 { font-size: clamp(1.9rem, var(--fit), 3.9rem); max-width: 14em; } }
+  @media (max-width: 980px) {
+    .last .wrap { grid-template-columns: minmax(0, 1fr); }
+    .evening li { grid-template-columns: minmax(0, 1fr); gap: 16px; } .see { margin-top: 14px; }
+  }
+  @media (max-width: 640px) { .side { grid-template-columns: 1fr; } .hero .button { flex: 1; padding-inline: 16px; } .photo { object-position: 78% 0; } .card { background: #0b1641e8; padding: 28px 20px; } .card :global(.menu .name) { font-size: 1.02rem; line-height: 1.35; } .card :global(.menu .value) { white-space: nowrap; font-size: .97rem; } }
+</style>
